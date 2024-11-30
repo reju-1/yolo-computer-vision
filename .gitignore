@@ -28,7 +28,7 @@ venv/
 
 # Data files (datasets, weights, etc.)
 data/
-# datasets/
+!datasets/
 *.csv
 *.tsv
 *.json
@@ -55,7 +55,7 @@ opencv_build/
 
 # Image and video files
 *.png
-*.jpg
+# *.jpg
 *.jpeg
 *.bmp
 *.gif
