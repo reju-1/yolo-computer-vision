@@ -28,7 +28,7 @@ venv/
 
 # Data files (datasets, weights, etc.)
 data/
-datasets/
+# datasets/
 *.csv
 *.tsv
 *.json
