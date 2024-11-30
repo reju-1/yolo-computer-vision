@@ -1,0 +1,10 @@
+# replace path to datasets
+path: /home/rejo/Code-Archive/Python/micro-project/src
+
+train: datasets/images/train
+val: datasets/images/val
+
+nc: 1  
+names:
+  - disk
+

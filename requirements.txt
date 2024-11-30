@@ -1,0 +1,14 @@
+# General libraries
+requests
+numpy
+
+# Note Book
+ipython 
+ipykernel
+
+
+# Computer Vision libraries
+opencv-python
+ultralytics
+Pillow
+matplotlib

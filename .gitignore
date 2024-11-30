@@ -1,0 +1,107 @@
+# Byte-compiled / optimized / compiled Python files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment directories
+env/
+venv/
+.venv/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*.bak
+*.pid
+*.seed
+*.npy
+*.npz
+
+# Config files and environment variables
+.env
+.env.*
+
+# Data files (datasets, weights, etc.)
+data/
+datasets/
+*.csv
+*.tsv
+*.json
+*.xml
+*.dat
+*.record
+*.h5
+*.tfrecord
+*.tar.gz
+*.zip
+
+# Machine learning models
+*.h5
+*.onnx
+*.pb
+*.ckpt
+*.pth
+*.pt
+*.tflite
+
+# OpenCV specific temporary files
+opencv_cache/
+opencv_build/
+
+# Image and video files
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+*.tiff
+*.webp
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# IDE and editor files
+.vscode/
+.idea/
+*.iml
+
+# MacOS specific files
+.DS_Store
+
+# Windows specific files
+Thumbs.db
+desktop.ini
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+
+# pytest and testing
+.cache/
+*.pytest_cache/
+
+# Build directories and files
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Cython or compiled extensions
+*.so
+*.c
+*.cpp
+
+# Temporary files for TensorFlow and PyTorch
+tensorflow_log/
+events.out.tfevents.*
+
+
+# My-preference 
+custom_models/
