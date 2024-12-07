@@ -17,7 +17,7 @@ while True:
         print("Error: Could not read frame.")
         break
 
-    results = model.predict(source=frame, save=False, imgsz=640)
+    results = model.predict(source=frame, save=False, imgsz=640, verbose=False)
 
     # Annotate frame and draw bounding box centers
     annotated_frame = results[0].plot()
