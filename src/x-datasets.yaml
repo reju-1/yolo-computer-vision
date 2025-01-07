@@ -1,0 +1,10 @@
+# replace path to datasets
+path: /home/rejo/Code_Archive/Python/yolo/src
+
+train: x-datasets/images/train
+val: x-datasets/images/val
+
+nc: 2
+names:
+  - rf
+  - square
