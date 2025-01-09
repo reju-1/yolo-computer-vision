@@ -6,9 +6,9 @@ model = YOLO("yolov8n.pt")
 model.train(
     data="x-datasets.yaml",
     imgsz=640,
-    epochs=50,
-    batch=10,
+    epochs=150,
+    batch=3,
     project="custom_models",  # Save directory
-    name="model-y",  # Experiment name
+    name="model-zz",  # Experiment name
     save=True,
 )
