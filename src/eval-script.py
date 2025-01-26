@@ -72,7 +72,7 @@ def pixel_to_mm_mapping(rf_obj: tuple, rf_real_size_mm=40):
     return pixel_to_mm_ratio
 
 
-def find_critical_from_reference(detect_boxes, classes_map: dict) -> dict:
+def find_critical_from_reference(detect_boxes, classes_map: dict, debug=False) -> dict:
     """
     example response
     result = {
@@ -104,9 +104,6 @@ def find_critical_from_reference(detect_boxes, classes_map: dict) -> dict:
         # Get the class index and name
         class_index = int(box.cls[0])
         object_name = classes_map[class_index]
-
-        # Debug:
-        print(f"Detection: {object_name}, Center(x, y)= {center_x},{center_y}")
 
         if object_name == "rf":
             reference_object.append((center_x, center_y, object_name, xyxy))
@@ -140,10 +137,13 @@ def find_critical_from_reference(detect_boxes, classes_map: dict) -> dict:
         }
     result = sorted(results, key=lambda c: c[1])[0]  # first item
 
-    d1 = calculate_distance(rf_obj=rf, detected_obj=result)
-    print(f"{d1 = }")
-
     mm_ratio = pixel_to_mm_mapping(rf_obj=rf)
+
+    if debug:
+        print(f"Detected: {object_name}, Center(x, y)= {center_x},{center_y}")
+        distance = calculate_distance(rf_obj=rf, detected_obj=result)
+        print(f"Distance from reference: {distance} mm.")
+        print(f"Pixel to mm ratio: {mm_ratio}")
 
     return {
         "status": "ok",
@@ -158,54 +158,35 @@ def find_critical_from_reference(detect_boxes, classes_map: dict) -> dict:
     }
 
 
-def bench_mark(image_arr: list[str]) -> None:
-    time_taken = []
-
-    for i, img_url in enumerate(image_arr, start=1):
+# <---------------------------------------Benchmarking-------------------------------------------->#
+# Decorator for measuring execution time
+def measure_time(func):
+    def wrapper(*args, **kwargs):
         t1 = time.time()
-        image = cv2.imread(img_url)
-        results = model.predict(source=image, save=False, imgsz=640, verbose=False)
-        obj = find_critical_from_reference(results[0].boxes, classes_map=model.names)
+        result = func(*args, **kwargs)
         t2 = time.time()
+        print(f"Time taken: {t2 - t1:.4f} seconds")
+        return result
 
-        time_taken.append((i, t2 - t1))
-        print(obj)
-        print("-" * 50)
-
-    for t in time_taken:
-        print(t)
+    return wrapper
 
 
+@measure_time
+def benchmarking(img_url, model, find_critical_from_reference):
+    image = cv2.imread(img_url)
+    results = model.predict(source=image, save=False, imgsz=640, verbose=False)
+    obj = find_critical_from_reference(results[0].boxes, classes_map=model.names)
+    print(obj)
+
+
+# List of image paths
 image_list = [
     "x-datasets/rf/rf-flat.jpg",
     "x-datasets/rf/rf-inverted.jpg",
     "x-datasets/rf/rf.jpg",
-    "demo.jpg",
 ]
 
-# bench_mark(image_list)
-
-print("---------------------------------------------------")
-t1 = time.time()
-image = cv2.imread("x-datasets/rf/rf-flat.jpg")
-results = model.predict(source=image, save=False, imgsz=640, verbose=False)
-obj = find_critical_from_reference(results[0].boxes, classes_map=model.names)
-t2 = time.time()
-print(f"=========> {t2-t1}")
-
-print("###############################################")
-t1 = time.time()
-image = cv2.imread("x-datasets/rf/rf-inverted.jpg")
-results = model.predict(source=image, save=False, imgsz=640, verbose=False)
-obj = find_critical_from_reference(results[0].boxes, classes_map=model.names)
-t2 = time.time()
-print(f"=========> {t2-t1}")
-
-
-print("###############################################")
-t1 = time.time()
-image = cv2.imread("x-datasets/rf/rf.jpg")
-results = model.predict(source=image, save=False, imgsz=640, verbose=False)
-obj = find_critical_from_reference(results[0].boxes, classes_map=model.names)
-t2 = time.time()
-print(f"=========> {t2-t1}")
+# Apply the benchmark
+for img_url in image_list:
+    benchmarking(img_url, model, find_critical_from_reference)
+    print("-" * 100)
